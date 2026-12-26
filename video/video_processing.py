@@ -81,13 +81,15 @@ def add_timestamp_to_video(filename, video):
     date_y = f"h-{settings["ts_fontsize"] * 2 + settings["ts_padding"]}"
     time_y = f"h-{settings["ts_fontsize"] + settings["ts_padding"]}"
 
+    font = {"fontfile": settings["ts_fontfile"]} if settings["ts_fontfile"] else {}
+
     video = video.filter(
         "drawtext", text=date, fontcolor="white", fontsize=settings["ts_fontsize"],
-        x="w-text_w-10", y=date_y, enable=f"lte(t,{duration_str})"
+        x="w-text_w-10", y=date_y, enable=f"lte(t,{duration_str})", **font
     )
     video = video.filter(
         "drawtext", text=time, fontcolor="white", fontsize=settings["ts_fontsize"],
-        x="w-text_w-10", y=time_y, enable=f"lte(t,{duration_str})"
+        x="w-text_w-10", y=time_y, enable=f"lte(t,{duration_str})", **font
     )
 
     return video

@@ -13,6 +13,11 @@ def validate_config(config):
     if not os.path.isdir(input_dir):
         raise ValueError(f"❌ Input directory does not exist: {input_dir}")
 
+    # Check the font before the output directory is cleared below
+    ts_fontfile = config["ts_fontfile"]
+    if ts_fontfile and not os.path.isfile(ts_fontfile):
+        raise ValueError(f"❌ Font file does not exist: {ts_fontfile}")
+
     # Ensure output directory can be created
     create_output_dir(output_dir)
 

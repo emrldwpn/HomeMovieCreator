@@ -45,6 +45,7 @@ python main.py --input_dir=/path/to/videos --output_dir=/path/to/output --output
 | `--ts_duration` | Timestamp duration in seconds       | `5` |
 | `--ts_fontsize` | Timestamp font size                 | `60` |
 | `--ts_padding`  | Padding around timestamp text       | `30` |
+| `--ts_fontfile` | Path to the timestamp font file (`.ttf`/`.otf`) | Times New Roman on Windows, FFmpeg's default elsewhere |
 
 ## Example Usage
 To process videos in `~/Videos`, save the output to `~/Videos/output`, and create a final video file `my_home_video.mp4`:
