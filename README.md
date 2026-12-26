@@ -4,7 +4,7 @@ This script processes and standardizes home videos by fixing aspect ratios, addi
 
 ## Features
 - Standardizes video aspect ratio and frame rate
-- Detects and corrects vertical videos with pillarboxing
+- Fits vertical, square, and extra-wide videos into the frame with black bars, without stretching
 - Adds timestamps extracted from filenames
 - Supports batch processing of videos in a directory
 - Combines processed videos into a final output file
@@ -45,6 +45,7 @@ python main.py --input_dir=/path/to/videos --output_dir=/path/to/output --output
 | `--ts_duration` | Timestamp duration in seconds       | `5` |
 | `--ts_fontsize` | Timestamp font size                 | `60` |
 | `--ts_padding`  | Padding around timestamp text       | `30` |
+| `--ts_fontfile` | Path to the timestamp font file (`.ttf`/`.otf`) | Times New Roman on Windows, FFmpeg's default elsewhere |
 
 ## Example Usage
 To process videos in `~/Videos`, save the output to `~/Videos/output`, and create a final video file `my_home_video.mp4`:
@@ -60,7 +61,10 @@ python main.py --input_dir=~/Videos --output_dir=~/Videos/output --output_video=
 
 ## Notes
 - Ensure FFmpeg is installed and accessible from the command line.
-- The script automatically creates the output directory if it doesn't exist.
+- The script automatically creates the output directory if it doesn't exist. It must be different from the input directory.
+- Files already in the output directory are left alone, except that a movie with the same name as `--output_video` is replaced.
+- Processed clips are kept in a `temp_...` folder in the output directory, which is deleted once the movie is saved.
+- MP4, MOV, AVI, MKV, and WMV clips are supported. Clips without sound get a silent audio track.
 - Video processing may take time depending on file sizes and system performance.
 
 ## License

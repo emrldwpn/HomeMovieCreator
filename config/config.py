@@ -2,6 +2,10 @@ import os
 import argparse
 from config.validation import validate_config
 
+# Times New Roman, for the timestamps. Without an explicit font file, FFmpeg asks
+# Fontconfig to pick a font, and Windows has no Fontconfig setup.
+TIMES_NEW_ROMAN = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts", "times.ttf")
+
 # Default Input and Output Directories
 settings = {
     "input_dir": r"D:\Videos",
@@ -13,6 +17,8 @@ settings = {
     "ts_duration": 5,  # seconds
     "ts_fontsize": 60,
     "ts_padding": 30,
+    # None (macOS/Linux) leaves the choice of font to FFmpeg
+    "ts_fontfile": TIMES_NEW_ROMAN if os.path.isfile(TIMES_NEW_ROMAN) else None,
 }
 
 parser = argparse.ArgumentParser(description="Process and standardize home videos.")
@@ -25,6 +31,7 @@ parser.add_argument("--fps", type=int, help="Target video FPS.")
 parser.add_argument("--ts_duration", type=int, help="Timestamp duration.")
 parser.add_argument("--ts_fontsize", type=int, help="Timestamp font size.")
 parser.add_argument("--ts_padding", type=int, help="Timestamp padding.")
+parser.add_argument("--ts_fontfile", type=str, help="Path to the timestamp font file (.ttf/.otf).")
 args = parser.parse_args()
 
 # Apply user arguments, if provided
@@ -57,5 +64,8 @@ if args.ts_fontsize:
 
 if args.ts_padding:
     settings["ts_padding"] = args.ts_padding
+
+if args.ts_fontfile:
+    settings["ts_fontfile"] = args.ts_fontfile
 
 validate_config(settings)
