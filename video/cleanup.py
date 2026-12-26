@@ -1,23 +1,15 @@
-import os
-from config import settings
+import shutil
 
-def cleanup_temp_files(concat_file_path, video_files):
+def cleanup_temp_files(temp_dir):
     """
-    Cleans up temporary files used during video processing.
+    Deletes the temporary folder that this run created for its processed clips.
     
-    :param concat_file_path: Path to the file containing list of video files to concatenate.
-    :param video_files: List of processed video files.
+    :param temp_dir: Path to the temporary folder.
     """
     
     try:
-        if os.path.exists(concat_file_path):
-            os.remove(concat_file_path)
-            print(f"🗑️ Deleted temporary file: {concat_file_path}")
+        shutil.rmtree(temp_dir)
+        print(f"🗑️ Deleted temporary folder: {temp_dir}")
 
-        for video in video_files:
-            if video != os.path.join(settings["output_dir"], settings["final_output_file"]):
-                os.remove(video)
-                print(f"🗑️ Deleted temporary video: {video}")
-
-    except Exception as cleanup_error:
+    except OSError as cleanup_error:
         print(f"❌ Error during cleanup: {cleanup_error}")
